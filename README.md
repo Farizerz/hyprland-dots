@@ -101,7 +101,8 @@ You can make the scripts for the other xwayland apps, you just need to find the 
 
 ## Changelogs
 
-Version 1.9.3
+Version 1.10.1
 
-1.  Added interval to logo on waybar, this fixes the waybar error on version 0.15.0
-2.  Updated Hyprland start command to start-hyprland
+1.  Updated config up to Hyprland 0.57.2
+2.  Added scrcpy for android devices
+3.  Switched swww to awww
