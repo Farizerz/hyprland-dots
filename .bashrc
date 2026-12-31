@@ -31,6 +31,9 @@ alias neofetch='fastfetch'
 alias chromium-nogpu='chromium --disable-gpu'
 alias notepad='mousepad'
 alias paint='pinta'
+alias tty-clock='tty-clock -s -c'
+alias visudo='EDITOR=nano visudo'
+alias run-android='export PATH="$PATH:$HOME/Android/Sdk/emulator:$HOME/Android/Sdk/platform-tools" && emulator -avd Pixel_6'
 
 add() {
   sudo pacman -S "$@" --noconfirm
@@ -57,9 +60,15 @@ updatey() {
 }
 
 yt-dlp() {
-  command yt-dlp -p ~/videos "$@"
+  command yt-dlp -P ~/Videos "$@"
 }
 
 nvim() {
   cd "$@" && command nvim "$@"
 }
+
+source /usr/share/nvm/init-nvm.sh
+
+# For Android Development
+export ANDROID_HOME=$HOME/Android/Sdk
+export PATH=$PATH:$ANDROID_HOME/tools:$ANDROID_HOME/platform-tools

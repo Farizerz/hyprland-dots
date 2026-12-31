@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Mecha BREAK
+Comment=Play this game on Steam
+Exec=steam steam://rungameid/2452280
+Icon=steam_icon_2452280
+Terminal=false
+Type=Application
+Categories=Game;

@@ -271,7 +271,7 @@
     # corners.
     # The radius will be automatically lowered if it exceeds half of the
     # notification height to avoid clipping text and/or icons.
-    corner_radius = 12
+    corner_radius = 10
 
     # Define which corners to round when drawing the window. If the corner radius
     # is set to 0 this option will be ignored.
@@ -348,9 +348,9 @@
     default_icon = dialog-information
 
 [urgency_normal]
-    background = "#05091D"
-    foreground = "#a4c9e6"
-    frame_color = "#2393D7"
+    background = "#0C1932"
+    foreground = "#bab8df"
+    frame_color = "#BD6AD5"
     timeout = 5
     override_pause_level = 30
     # Icon for notifications with normal urgency
@@ -359,7 +359,7 @@
 [urgency_critical]
     background = "#900000"
     foreground = "#ffffff"
-    frame_color = "#2393D7"
+    frame_color = "#BD6AD5"
     timeout = 0
     override_pause_level = 60
     # Icon for notifications with critical urgency

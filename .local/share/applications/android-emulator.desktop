@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=Android Emulator
+Exec=/bin/bash -c 'export PATH="$PATH:$HOME/Android/Sdk/emulator:$HOME/Android/Sdk/platform-tools" && emulator -avd Google_Pixel_6'
+Icon=update-manager
+Terminal=false
+Type=Application
+Categories=Android;Emulator

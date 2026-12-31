@@ -12,6 +12,9 @@ ACTIVE_SCREENSAVER=~/.config/scripts/screensaver/pokemon.sh
 ACTIVE_WORKSPACES=$(hyprctl monitors -j | jq '.[].activeWorkspace.id')
 FOCUSED_MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true).name')
 
+pkill rofi
+pkill wlogout
+
 # Activate screensaver to monitor(s)
 for i in $ACTIVE_WORKSPACES; do
   hyprctl dispatch exec "[workspace $i] alacritty --class Screensaver \
@@ -35,7 +38,6 @@ while true; do
   if [ "$LAST_CURSOR_POSITION" != "$CURRENT_CURSOR_POSITION" ]; then
     break
   fi
-
   sleep 0.1
 done
 

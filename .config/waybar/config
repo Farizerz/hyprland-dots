@@ -22,7 +22,6 @@
   "image#logo": {
     "exec": "echo $HOME/.local/share/assets/icons/logo.svg",
     "size": 20,
-    "interval": 3600,
     "on-click": "rofi -show drun"
   },
   "group/player": {
@@ -117,7 +116,7 @@
     "tooltip-format": "Mic on"
   },
   "network": {
-    "interval": 2,
+    "interval": 3,
     "format-wifi": "{icon} {essid}",
     "format-ethernet": "󰈀 Ethernet",
     "format-disconnected": "",
@@ -146,7 +145,7 @@
     "format": "{icon}",
     "on-click": "activate",
     "format-icons": {
-      "1": "󰄯",
+      "1": "",
       "2": "󰲠",
       "3": "󰲢",
       "4": "󰲤",
@@ -159,7 +158,7 @@
       "11": "󰿬",
       "urgent": "",
       "active": "",
-      "default": "󰄯"
+      "default": ""
     },
     "sort-by-number": true,
     "persistent-workspaces": {
@@ -202,7 +201,7 @@
     ]
   },
   "temperature": {
-    "interval": 2,
+    "interval": 3,
     "warning-threshold": 60,
     "critical-threshold": 80,
     "format": "{icon} ",
@@ -217,7 +216,7 @@
     "tooltip-format": "CPU Temp: {temperatureC}°C"
   },
   "temperature#degree": {
-    "interval": 2,
+    "interval": 3,
     "format": "{temperatureC}°C",
     "tooltip-format": "CPU Temp: {temperatureC}°C"
   },
@@ -229,7 +228,7 @@
     ]
   },
   "cpu": {
-    "interval": 2,
+    "interval": 3,
     "states": {
       "warning": 50,
       "critical": 80
@@ -250,7 +249,7 @@
     "on-click": "alacritty -e btop"
   },
   "cpu#percentage": {
-    "interval": 2,
+    "interval": 3,
     "format": "{usage:3d}%",
     "on-click": "alacritty -e btop"
   },
@@ -262,7 +261,7 @@
     ]
   },
   "memory": {
-    "interval": 2,
+    "interval": 3,
     "states": {
       "warning": 50,
       "critical": 90
@@ -284,7 +283,7 @@
     "on-click": "alacritty -e btop"
   },
   "memory#percentage": {
-    "interval": 2,
+    "interval": 3,
     "format": "{percentage:3d}%",
     "tooltip-format": "RAM\nTotal: {total} GB\nUsed: {used} GB\nFree: {avail} GB",
     "on-click": "alacritty -e btop"
@@ -297,14 +296,14 @@
     ]
   },
   "custom/battery": {
-    "interval": 2,
+    "interval": 3,
     "exec": "~/.config/scripts/waybar/custom-battery.sh",
     "return-type": "json",
     "format": "{text}",
     "on-click": "$HOME/.config/scripts/rofi-battery.sh"
   },
   "custom/batterypercentage": {
-    "interval": 2,
+    "interval": 3,
     "exec": "~/.config/scripts/waybar/custom-battery.sh",
     "return-type": "json",
     "format": "{percentage:3d}%",

@@ -14,6 +14,7 @@ pacman=(
   nvim
   smartmontools
   openssh
+  ryzenadj
   # Display Server / Wayland / Hyprland Core
   xorg-server
   xorg-xinit
@@ -23,7 +24,7 @@ pacman=(
   sddm
   uwsm
   waybar
-  swww
+  awww
   hyprlock
   rofi-wayland
   rofi-emoji

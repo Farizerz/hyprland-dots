@@ -1,21 +1,17 @@
 #!/bin/bash
 
-MONITORS=$(hyprctl monitors)
-MONITOR_NAME="$($HOME/.config/scripts/system/get-monitors.sh name_internal)"
-MONITOR_DETAILED="$($HOME/.config/scripts/system/get-monitors.sh detailed_internal)"
-MONITOR_EXTERNAL_NAME="$($HOME/.config/scripts/system/get-monitors.sh name_external)"
-CONFIG="$HOME/.config/hypr/hyprconfig/monitors.conf"
-LID_STATE=$(cat /proc/acpi/button/lid/LID/state 2>/dev/null | grep -i 'closed')
-OLD_MONITOR_DETAILS=$(grep "^monitor=$MONITOR_NAME," "$CONFIG")
+STATE="$HOME/.config/hypr/hyprconfig/monitor-state.lua"
+LID_STATE=$(grep -i 'closed' /proc/acpi/button/lid/LID/state 2>/dev/null)
+
+set_internal_disabled() {
+  printf 'return { internal_disabled = %s }\n' "$1" >"$STATE" || return 1
+  hyprctl reload || return 1
+}
 
 if [[ $LID_STATE == *"closed"* ]]; then
-  # Only replace if the line is NOT already disabled
-  if grep -q "^monitor=$MONITOR_NAME," "$CONFIG" && ! grep -q "^monitor=$MONITOR_NAME,disable" "$CONFIG"; then
-    sed -i "s/^monitor=$MONITOR_DETAILED/monitor=$MONITOR_NAME,disable/" "$CONFIG"
+  if ! grep -q 'internal_disabled = true' "$STATE"; then
+    set_internal_disabled true
   fi
-else
-  # Only replace if internal monitor in monitor.conf is different from monitor-sources.conf
-  if [[ "$OLD_MONITOR_DETAILS" != "monitor=$MONITOR_DETAILED" ]]; then
-    sed -i "s/^monitor=$MONITOR_NAME,.*/monitor=$MONITOR_DETAILED/" "$CONFIG"
-  fi
+elif ! grep -q 'internal_disabled = false' "$STATE"; then
+  set_internal_disabled false
 fi
