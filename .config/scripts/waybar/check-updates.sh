@@ -2,8 +2,10 @@
 
 sleep 1
 
-# Only run if we have internet
-ping -q -c1 archlinux.org &>/dev/null || exit
+ENABLED=false
+
+# Only run if we have internet & Update checker enabled
+ping -q -c1 archlinux.org &>/dev/null && [ "$ENABLED" = true ] || exit
 
 # Get update counts
 pacman_count=$(checkupdates 2>/dev/null | wc -l)

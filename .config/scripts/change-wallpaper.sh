@@ -2,10 +2,10 @@
 
 IMAGE_PATH="$1"
 
-~/.config/scripts/switch-monitor.sh
+~/.config/scripts/switch-monitor.sh || exit 1
 
 # Change wallpaper
-~/.config/scripts/theme/wallpaper.sh "$IMAGE_PATH"
+~/.config/scripts/theme/wallpaper.sh "$IMAGE_PATH" || exit 1
 
 # Change rofi theme
 ~/.config/scripts/theme/rofi.sh &

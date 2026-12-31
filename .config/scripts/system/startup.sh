@@ -38,3 +38,5 @@ waybar &
 sleep 1
 
 ffplay -nodisp -autoexit -volume 50 ~/.local/share/assets/audio/startup.mp3 &
+
+sleep 0.5

@@ -10,7 +10,7 @@ return {
     config = function()
       vim.g.lushwal_configuration = {
         transparent_background = true,
-        compime_to_vimscript = true,
+        compile_to_vimscript = true,
         color_overrides = function(colors)
           local overrides = {
             background = colors.color0,

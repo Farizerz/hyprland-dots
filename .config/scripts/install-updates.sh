@@ -1,5 +1,16 @@
 #!/bin/bash
 
+ENABLE_UPDATES=true
+
+$ENABLE_UPDATES || exit 0
+
+LAST_UPDATE_FILE="$HOME/.cache/.update_date"
+
+if [ -s "$LAST_UPDATE_FILE" ]; then
+  echo "🕒 Last updated: $(cat "$LAST_UPDATE_FILE")"
+  echo
+fi
+
 # Check internet
 ping -c1 archlinux.org &>/dev/null || {
   echo "No internet."
@@ -27,7 +38,7 @@ echo "👉 Total updates: $total"
 echo "📦 Official repo packages ($pacman_count):"
 echo "$pacman_updates"
 echo
-echo " AUR packages ($aur_count):"
+echo " AUR packages ($aur_count):"
 echo "$aur_updates"
 echo
 
@@ -57,30 +68,47 @@ mount_boot() {
   fi
 }
 
+save_update_date() {
+  mkdir -p "$(dirname "$LAST_UPDATE_FILE")"
+  date '+%Y-%m-%d %H:%M:%S' >"$LAST_UPDATE_FILE"
+}
+
 post_update() {
   sleep 1
   sudo ~/.config/scripts/system/custom-boot.sh
   killall waybar && nohup waybar >/dev/null 2>&1 &
+  save_update_date # --- NEW ---
   echo "✅ Update finished."
   sleep 2
-
 }
 
 case "$choice" in
 1)
   echo "🔃 Updating Pacman packages..."
-  sudo pacman -Syu --noconfirm
+  sudo pacman -Syu --noconfirm || {
+    echo "❌ Pacman update failed."
+    sleep 2
+    exit 1
+  }
   mount_boot
   post_update
   ;;
 2)
   echo "🔃 Updating AUR packages..."
-  yay -Sua --noconfirm
+  yay -Sua --noconfirm || {
+    echo "❌ AUR update failed."
+    sleep 2
+    exit 1
+  }
   post_update
   ;;
 3)
   echo "🔃 Updating everything..."
-  yay -Syu --noconfirm
+  yay -Syu --noconfirm || {
+    echo "❌ Update failed."
+    sleep 2
+    exit 1
+  }
   mount_boot
   post_update
   ;;

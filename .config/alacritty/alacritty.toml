@@ -16,4 +16,3 @@ bold_italic = { family = "JetBrainsMono Nerd Font Propo", style = "Bold Italic" 
 
 [colors]
 transparent_background_colors = true
-

@@ -24,7 +24,7 @@ pacman=(
   sddm
   uwsm
   waybar
-  swww
+  awww
   hyprlock
   rofi-wayland
   rofi-emoji

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-BAT=$(grep -l "Battery" /sys/class/power_supply/*/type | sed 's|/type||')
+BAT=$(grep -l "Battery" /sys/class/power_supply/BAT*/type | sed 's|/type||')
 THRESHOLD_FILE="$BAT/charge_control_end_threshold"
 
 if [[ ! -f "$THRESHOLD_FILE" ]]; then
@@ -47,4 +47,3 @@ case "$chosen" in
   exit 1
   ;;
 esac
-

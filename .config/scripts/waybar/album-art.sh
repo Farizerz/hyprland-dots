@@ -29,4 +29,3 @@ fi
 
 echo "/tmp/cover.svg"
 exit 0
-
